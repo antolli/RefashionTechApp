@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ReFashion Tech + EcoSelo - Reciclagem de uniformes corporativos">
+    <meta name="theme-color" content="#2d8659">
+    <title>EcoSelo - ReFashion Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" type="image/png" href="/icon-192.png" onerror="this.href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>'">
+</head>
+<body>
+    <header>
+        <h1>ReFashion Tech - Reciclagem Sustentável</h1>
+        <h3>
+            <img src="/icon-192.png" alt="EcoSelo" class="header-icon">
+            EcoSelo
+        </h3>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="cadastro">Cadastrar Empresa</button>
+        <button class="nav-btn" data-page="coleta">Registrar Coleta</button>
+        <button class="nav-btn" data-page="selos">Meus Selos</button>
+    </nav>
+
+    <main>
+        <section id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Reciclado</h3>
+                    <p class="stat-value" id="total-reciclado">0 kg</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Empresas Cadastradas</h3>
+                    <p class="stat-value" id="total-empresas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Coletas Realizadas</h3>
+                    <p class="stat-value" id="total-coletas">0</p>
+                </div>
+            </div>
+
+            <h3>Empresas Cadastradas</h3>
+            <div id="empresas-list" class="list-container"></div>
+        </section>
+
+        <section id="cadastro" class="page">
+            <h2>Cadastrar Empresa</h2>
+            <form id="cadastro-form" class="form">
+                <div class="form-group">
+                    <label for="nome">Nome da Empresa *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="cnpj">CNPJ</label>
+                    <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group">
+                    <label for="endereco">Endereço</label>
+                    <textarea id="endereco" name="endereco" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+            </form>
+        </section>
+
+        <section id="coleta" class="page">
+            <h2>Registrar Coleta</h2>
+            <form id="coleta-form" class="form">
+                <div class="form-group">
+                    <label for="empresa-coleta">Empresa *</label>
+                    <select id="empresa-coleta" name="empresa_id" required>
+                        <option value="">Selecione uma empresa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantidade">Quantidade (kg) *</label>
+                    <input type="number" id="quantidade" name="quantidade_kg" step="0.1" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="data-coleta">Data da Coleta *</label>
+                    <input type="date" id="data-coleta" name="data_coleta" required>
+                </div>
+                <div class="form-group">
+                    <label for="tipo-material">Tipo de Material</label>
+                    <select id="tipo-material" name="tipo_material">
+                        <option value="">Selecione</option>
+                        <option value="uniformes">Uniformes</option>
+                        <option value="roupas">Roupas</option>
+                        <option value="tecidos">Tecidos diversos</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Coleta</button>
+            </form>
+        </section>
+
+        <section id="selos" class="page">
+            <h2>Meus Selos</h2>
+            <div id="selos-list" class="list-container"></div>
+        </section>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
+
